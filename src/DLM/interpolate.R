@@ -329,7 +329,7 @@ gauss.2D.interpolate <- function(df, id_name = "PID_date_ep0",
 		sum.weighted.vars <- 0
 		sum.weights <- 0
 
-		df.local$weight <- exp(-df.local$distance^2/(2*spatial.radius))/(2*pi*spatial.radius)
+		df.local$weight <- exp(-df.local$distance^2/(2*spatial.radius^2))#/(sqrt(2*pi)*spatial.radius)
 		sum.weighted.vars <- apply(sweep(df.local[,vars], 1, df.local$weight, `*`), 2, sum)
 		sum.weights <- sum(df.local$weight)
 
@@ -388,7 +388,7 @@ gauss.2D.interpolate.v0 <- function(df, id_name = "PID_date_ep0",
 		for (i.lr in rownames(df.local)) {
 			local.row <- df.local[i.lr,]
 			# make the difference over one standard deviation instead of two? 
-			weight <- exp(-local.row["distance"]^2/(2 * spatial.radius))/(2*pi*spatial.radius) 
+			weight <- exp(-local.row["distance"]^2/(2 * spatial.radius^2))/(sqrt(2*pi)*spatial.radius) 
 			sum.weighted.var <- sum.weighted.var + weight * local.row[vars]
 			sum.weights <- sum.weights + weight
 		}
